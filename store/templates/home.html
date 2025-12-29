@@ -1,0 +1,14 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+  <h2>Welcome to the Medical Store!</h2>
+  <p>Manage your medicines easily.</p>
+  <a href="{% url 'login' %}">Login</a> |
+  <a href="{% url 'signup' %}">Signup</a> |
+  <a href="{% url 'medicine_list' %}">Medicine list</a>
+  {% if user.is_authenticated %}
+    <a href="{% url 'medicine_list' %}"> Show Medicine List</a>
+  {% else %}
+  <p>Login to view your medicines.</p>
+  {% endif %}
+  {% endblock %}

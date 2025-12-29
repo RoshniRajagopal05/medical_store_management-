@@ -1,0 +1,14 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Delete Medicine{% endblock %}
+
+{% block content %}
+  <h2>Delete Medicine</h2>
+  <p>Are you sure you want to delete <strong>{{ medicine.name }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'medicine_list' %}">Cancel</a>
+  </form>
+{% endblock %}

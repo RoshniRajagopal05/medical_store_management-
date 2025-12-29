@@ -1,0 +1,28 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+      <strong>{{ message }}</strong>  <!-- Make the message bold -->
+      
+      
+  {% endfor %}
+{% endif %}
+
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Login</button>
+</form>
+
+<p><a href="{% url 'signup' %}">Signup</a></p>   
+<p><a href="{% url 'home'%}">Back</a></p>
+{% endblock %} 
+

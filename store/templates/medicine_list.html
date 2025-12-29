@@ -1,0 +1,50 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}My Medicines{% endblock %}
+
+{% block content %}
+<h2>My Medicines</h2>
+
+
+
+
+<form method="get">
+  <input type="text" name="q" placeholder="Search" value="{{ request.GET.q }}">
+  <button type="submit">Search</button>
+</form>
+
+{% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-danger alert-dismissible fade show mt-4 shadow-sm" style="color: burlywood;"  role="alert">
+      <strong>{{ message }}</strong>
+     
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+
+{% for medicine in medicines %}
+  <p>
+    <strong>{{ medicine.name }}</strong> | Stock: {{ medicine.stock }} | Added: {{ medicine.added_time }}
+    <br>
+    <a href="{% url 'edit_medicine' medicine.pk %}">Edit</a> |
+    <a href="{% url 'delete_medicine' medicine.pk %}">Delete</a>
+  </p>
+{% empty %}
+  <p>No medicines added yet.</p>
+{% endfor %}
+
+<div>
+  {% if medicines.has_previous %}
+    <a href="?page={{ medicines.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span>Page {{ medicines.number }} of {{ medicines.paginator.num_pages }}</span>
+  {% if medicines.has_next %}
+    <a href="?page={{ medicines.next_page_number }}">Next</a>
+  {% endif %}
+</div>
+
+<p><a href="{% url 'add_medicine' %}">Add Medicine</a></p>
+{% endblock %}
